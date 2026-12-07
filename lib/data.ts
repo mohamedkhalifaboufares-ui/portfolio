@@ -249,9 +249,27 @@ export type Certification = {
 };
 
 export const certificationNote =
-  "11 certificats en images · 6 badges 365 Data Science · 13,5 crédits CPE au total";
+  "15 certificats en images · 6 badges 365 Data Science · 13,5 crédits CPE au total";
 
 export const certifications: Certification[] = [
+  {
+    title: "Introduction à la science des données",
+    place: "Cisco Networking Academy",
+    period: "Déc. 2026",
+    image: "/certifications/cisco-introduction-science-donnees.jpg",
+  },
+  {
+    title: "Défense du réseau",
+    place: "Cisco Networking Academy",
+    period: "Déc. 2026",
+    image: "/certifications/cisco-defense-reseau.jpg",
+  },
+  {
+    title: "Introduction à l'IA moderne",
+    place: "Cisco Networking Academy",
+    period: "Déc. 2026",
+    image: "/certifications/cisco-introduction-ia-moderne.jpg",
+  },
   {
     title: "Introduction to Data and Data Science",
     place: "365 Data Science",
@@ -290,6 +308,12 @@ export const certifications: Certification[] = [
     place: "365 Data Science",
     period: "2026",
     image: "/certifications/machine-learning-python.jpg",
+  },
+  {
+    title: "Web Development with Laravel — Bootcamp Code Rixe",
+    place: "Code Rixe · École Polytechnique de Sousse",
+    period: "Sept. 2026",
+    image: "/certifications/polytechnique-laravel-bootcamp.jpg",
   },
   {
     title: "Introduction à l'Intelligence Artificielle",
