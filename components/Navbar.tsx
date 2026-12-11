@@ -64,8 +64,8 @@ export default function Navbar() {
         >
           <span className="h-10 w-10 overflow-hidden rounded-xl bg-gradient-to-br from-cyan-400 via-violet-500 to-pink-500 p-[2px] shadow-lg shadow-violet-800/30 transition-transform duration-300 group-hover:rotate-6">
             <Image
-              src={profile.avatar}
-              alt={`Avatar de ${profile.name}`}
+              src={profile.photo}
+              alt={profile.name}
               width={40}
               height={40}
               className="h-full w-full rounded-[9px] object-cover"

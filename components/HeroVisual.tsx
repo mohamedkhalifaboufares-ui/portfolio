@@ -85,8 +85,8 @@ export default function HeroVisual() {
           <div className="glass relative h-full w-full overflow-hidden rounded-[1.9rem] p-2">
             <div className="relative h-full w-full overflow-hidden rounded-[1.5rem]">
               <Image
-                src={profile.avatar}
-                alt={`Avatar numérique de ${profile.name}`}
+                src={profile.photo}
+                alt={`Portrait de ${profile.name}`}
                 fill
                 sizes="(max-width: 1024px) 80vw, 34vw"
                 className="object-cover"
@@ -94,11 +94,6 @@ export default function HeroVisual() {
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#070913] via-[#070913]/10 to-transparent" />
               <div className="hero-card-shine" aria-hidden="true" />
-
-              <span className="absolute left-4 top-4 z-10 inline-flex items-center gap-2 rounded-full border border-cyan-300/20 bg-black/35 px-3 py-1 font-mono text-[9px] uppercase tracking-[0.2em] text-cyan-200/90 backdrop-blur">
-                <span className="h-1.5 w-1.5 rounded-full bg-cyan-300 shadow-[0_0_8px_rgba(34,211,238,0.9)]" />
-                Avatar numérique
-              </span>
 
               <div className="absolute inset-x-0 bottom-0 z-10 p-6">
                 <span className="inline-flex items-center gap-2 rounded-full border border-cyan-300/25 bg-black/30 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.2em] text-cyan-300 backdrop-blur">

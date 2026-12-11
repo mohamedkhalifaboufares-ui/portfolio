@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import {
   ArrowDown,
   ArrowUpRight,
@@ -60,12 +61,24 @@ export default function Hero() {
 
       <div className="container-page relative z-10 grid items-center gap-14 lg:grid-cols-[1.1fr_0.9fr]">
         <div className="reveal">
-          <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-emerald-400/20 bg-emerald-400/10 px-4 py-2 text-xs font-medium text-emerald-300">
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
+          <div className="mb-7 flex flex-wrap items-center gap-3">
+            <span className="relative inline-flex h-16 w-16 shrink-0 overflow-hidden rounded-full bg-gradient-to-br from-cyan-400 via-violet-500 to-pink-500 p-[2px] shadow-[0_0_28px_rgba(34,211,238,0.22)]">
+              <Image
+                src={profile.avatar}
+                alt={`Avatar numérique de ${profile.name}`}
+                width={64}
+                height={64}
+                className="h-full w-full rounded-full object-cover"
+                priority
+              />
             </span>
-            {profile.availability}
+            <div className="inline-flex items-center gap-2 rounded-full border border-emerald-400/20 bg-emerald-400/10 px-4 py-2 text-xs font-medium text-emerald-300">
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
+              </span>
+              {profile.availability}
+            </div>
           </div>
 
           <h1 className="text-[2.4rem] font-bold leading-[1.05] tracking-tight text-white sm:text-6xl lg:text-7xl">
