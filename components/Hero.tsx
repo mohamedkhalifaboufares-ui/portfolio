@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import {
   ArrowDown,
@@ -8,7 +8,9 @@ import {
   Download,
   Mail,
   MapPin,
+  Maximize2,
   PlayCircle,
+  X,
 } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "@/components/BrandIcons";
 import HeroVisual from "@/components/HeroVisual";
@@ -49,6 +51,47 @@ function TypingTagline() {
 }
 
 export default function Hero() {
+  const [avatarOpen, setAvatarOpen] = useState(false);
+  const avatarDialogRef = useRef<HTMLDivElement>(null);
+  const avatarCloseRef = useRef<HTMLButtonElement>(null);
+  const avatarTriggerRef = useRef<HTMLButtonElement | null>(null);
+
+  useEffect(() => {
+    if (!avatarOpen) return;
+    avatarTriggerRef.current = document.activeElement as HTMLButtonElement;
+    avatarCloseRef.current?.focus();
+    return () => avatarTriggerRef.current?.focus();
+  }, [avatarOpen]);
+
+  useEffect(() => {
+    if (!avatarOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setAvatarOpen(false);
+        return;
+      }
+      if (event.key !== "Tab" || !avatarDialogRef.current) return;
+
+      const focusables = avatarDialogRef.current.querySelectorAll<HTMLElement>(
+        'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+      );
+      if (!focusables.length) return;
+
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [avatarOpen]);
+
   return (
     <section
       id="accueil"
@@ -62,16 +105,26 @@ export default function Hero() {
       <div className="container-page relative z-10 grid items-center gap-14 lg:grid-cols-[1.1fr_0.9fr]">
         <div className="reveal">
           <div className="mb-7 flex flex-wrap items-center gap-3">
-            <span className="relative inline-flex h-16 w-16 shrink-0 overflow-hidden rounded-full bg-gradient-to-br from-cyan-400 via-violet-500 to-pink-500 p-[2px] shadow-[0_0_28px_rgba(34,211,238,0.22)]">
+            <button
+              ref={avatarTriggerRef}
+              type="button"
+              onClick={() => setAvatarOpen(true)}
+              aria-label="Afficher mon avatar en grand"
+              aria-haspopup="dialog"
+              className="group relative inline-flex h-20 w-20 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-cyan-400 via-violet-500 to-pink-500 p-[3px] shadow-[0_0_30px_rgba(34,211,238,0.25)] transition-transform duration-300 hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#070913] sm:h-24 sm:w-24"
+            >
               <Image
                 src={profile.avatar}
                 alt={`Avatar numérique de ${profile.name}`}
-                width={64}
-                height={64}
+                width={96}
+                height={96}
                 className="h-full w-full rounded-full object-cover"
                 priority
               />
-            </span>
+              <span className="absolute -bottom-1 -right-1 flex h-7 w-7 items-center justify-center rounded-full border border-white/10 bg-[#0b0e1a]/90 text-cyan-300 shadow-lg backdrop-blur transition-colors group-hover:text-white">
+                <Maximize2 size={12} />
+              </span>
+            </button>
             <div className="inline-flex items-center gap-2 rounded-full border border-emerald-400/20 bg-emerald-400/10 px-4 py-2 text-xs font-medium text-emerald-300">
               <span className="relative flex h-2 w-2">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
@@ -167,6 +220,62 @@ export default function Hero() {
         <span className="font-mono text-[10px] uppercase tracking-[0.3em]">Scroll</span>
         <ArrowDown size={16} className="animate-bob" />
       </a>
+
+      {avatarOpen && (
+        <div
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 p-4 backdrop-blur-md"
+          onClick={() => setAvatarOpen(false)}
+          role="presentation"
+        >
+          <div
+            ref={avatarDialogRef}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="avatar-dialog-title"
+            className="glass relative max-h-[calc(100svh-2rem)] w-full max-w-lg overflow-y-auto rounded-3xl p-4 sm:p-6"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <button
+              ref={avatarCloseRef}
+              type="button"
+              onClick={() => setAvatarOpen(false)}
+              aria-label="Fermer l'avatar"
+              className="absolute right-4 top-4 z-10 flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-black/40 text-slate-300 transition-colors hover:border-white/30 hover:text-white"
+            >
+              <X size={18} />
+            </button>
+
+            <p
+              id="avatar-dialog-title"
+              className="mb-4 text-center font-mono text-[11px] uppercase tracking-[0.3em] text-cyan-300"
+            >
+              Mon avatar
+            </p>
+
+            <div className="relative mx-auto w-full max-w-md">
+              <div
+                className="absolute -inset-5 rounded-full bg-gradient-to-br from-cyan-400/25 via-violet-500/25 to-pink-500/25 blur-2xl"
+                aria-hidden="true"
+              />
+              <div className="relative aspect-square overflow-hidden rounded-full border border-white/10 bg-white/[0.04] p-2">
+                <div className="relative h-full w-full overflow-hidden rounded-full">
+                  <Image
+                    src={profile.avatar}
+                    alt={`Avatar numérique de ${profile.name}`}
+                    fill
+                    sizes="(max-width: 640px) 88vw, 420px"
+                    className="object-cover"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <p className="mt-4 text-center text-xs text-slate-400">
+              Avatar numérique · {profile.name}
+            </p>
+          </div>
+        </div>
+      )}
     </section>
   );
 }
