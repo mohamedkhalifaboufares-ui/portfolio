@@ -2,6 +2,7 @@ export const profile = {
   name: "Mohamed Khalifa Boufares",
   initials: "MKB",
   photo: "/photo-original.jpg",
+  avatar: "/avatar-neon.jpg",
   role: "Étudiant en Génie Logiciel & Systèmes d'Information · Full-Stack, Data & IA",
   taglines: [
     "Développeur Full-Stack & IA",
